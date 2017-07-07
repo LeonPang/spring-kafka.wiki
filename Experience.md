@@ -8,3 +8,6 @@
 	测试发现MANUAL和MANUAL_IMMEDIATE都可以生成ack参数
 6	带有  @Header(KafkaHeaders. 没试出来
 7	在一个bean中配置多个listener，不设ID用同一个group-id可以正常接收
+8	接收到的消息哪怕用LIST接也只有一个
+	因为在S-K的管理之下，所有到达listener的消息都是从阻塞队列取出来的
+	而实际上已经poll到了，如果你设了自动提交就会发现没处理的也已经被offset提交过了。
