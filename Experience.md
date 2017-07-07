@@ -7,3 +7,4 @@
 	你提交方式有关，比如只有手动的2种ACK模式才会有Acknowledgment对象参数
 	测试发现MANUAL和MANUAL_IMMEDIATE都可以生成ack参数
 6	带有  @Header(KafkaHeaders. 没试出来
+7	在一个bean中配置多个listener，不设ID用同一个group-id可以正常接收
