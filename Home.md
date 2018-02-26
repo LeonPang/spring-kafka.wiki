@@ -35,10 +35,10 @@ This version uses the 0.10.2.x client.
 Null payloads are used to "delete" keys when using log compaction.
 
 2.2.4 初始偏移
-当明确分区时，你能为消费者组配置跟当前位置相关的初始位移，而不是绝对值或相对于当前端的相对偏移量。
+当明确分区时，你能为消费者组配置跟当前位置相关的初始位移，而不是绝对值或相对于当前的相对偏移量。
 
 2.2.5 Seek
-现在您可以查找每个主题/分区的位置。当使用组管理时，这可以用来设置初始化时的初始位置，而卡夫卡则分配分区。当检测到空闲容器时，也可以在应用程序执行的任意点上查找。有关更多信息，请参见“寻求特定偏移量”一节。
+现在您可以查找每个主题/分区的位置。当使用组管理时，这可以用来设置初始化时的初始位置，而KAFKA则分配分区。当检测到空闲容器时，也可以在应用程序执行的任意点上查找。有关更多信息，请参见“寻求特定偏移量”一节。
 
 3介绍
 参考文档的第一部分是对SPRING-KAFKA的高级概述和底层概念以及部分代码段以帮助你尽快使用。
@@ -919,7 +919,7 @@ streams.close();
 所以我们有2个主要组件KStreamBuilder （也继承了TopologyBuilder ）使用一个API来创建KStream（或KTable）实例，KafkaStreams 来管理他们的生命周期。请注意：所有的KStream 实例暴露给KafkaStreams实例通过一个单一的KStreamBuilder，将会同时启动和停止，即使他们已经有了完全不同的逻辑。换句话说所有我们通过KStreamBuilder 定义的流都被绑定到一个生命周期控制。一旦一个KafkaStreams 实例被通过streams.close()关闭，他将不能再重启，一个新的KafkaStreams 实例必须被创建重启流处理.
 
 4.2.3 Spring管理
-为了简化Spring应用程序上下文中卡夫卡流的使用，并通过容器使用生命周期管理，s-k引入了KStreamBuilderFactoryBean.这是一个AbstractFactoryBean实现以暴露KStreamBuilder 单实例作为一个bean:
+为了简化Spring应用程序上下文中KAFKA流的使用，并通过容器使用生命周期管理，s-k引入了KStreamBuilderFactoryBean.这是一个AbstractFactoryBean实现以暴露KStreamBuilder 单实例作为一个bean:
 
 ```
 @Bean
@@ -1216,5 +1216,4 @@ public class KafkaTemplateTests {
 ```
 
     
-
 
